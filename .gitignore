@@ -1,0 +1,36 @@
+# Este repo no debe guardar instaladores ni secretos en git.
+# Los instaladores van en Releases, no en commits.
+
+.env
+.env.*
+!.env.ejemplo
+
+*.pem
+*.p12
+*.pfx
+*.key
+*.cer
+*.crt
+*.der
+
+*.db
+*.sqlite
+*.sqlite3
+
+*.exe
+*.dmg
+*.pkg
+*.app
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+*.sha256
+
+.DS_Store
+Thumbs.db
+__pycache__/
+.venv/
+venv/
+node_modules/
