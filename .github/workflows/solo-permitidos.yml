@@ -17,17 +17,18 @@ jobs:
         run: |
           set -euo pipefail
           malos=0
+          # find ya excluye .git; la lista blanca es explícita (sin "*" suelto).
           while IFS= read -r -d '' f; do
             rel="${f#./}"
+            permitido=0
             case "$rel" in
-              .git|/*|.git) continue ;;
-              README.md|SECURITY.md|LICENSE|LICENSE.md|.gitignore) ;;
-              .github/*) ;;
-              *)
-                echo "::error file=$rel::Archivo no permitido en ConsultasSAT-descargas: $rel"
-                malos=$((malos + 1))
-                ;;
+              README.md|SECURITY.md|LICENSE|LICENSE.md|.gitignore) permitido=1 ;;
+              .github/*) permitido=1 ;;
             esac
+            if [ "$permitido" -eq 0 ]; then
+              echo "::error file=$rel::Archivo no permitido en ConsultasSAT-descargas: $rel"
+              malos=$((malos + 1))
+            fi
           done < <(find . -type f -not -path './.git/*' -print0)
 
           if [ "$malos" -ne 0 ]; then
